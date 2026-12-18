@@ -33,3 +33,16 @@ htmlcov/
 # Operating system files
 .DS_Store
 Thumbs.db
+
+# LaTeX
+*.aux
+*.bbl
+*.bcf
+*.blg
+*.fdb_latexmk
+*.fls
+*.log
+*.out
+*.run.xml
+*.synctex.gz
+*.toc
