@@ -29,6 +29,5 @@ conversion replaces the yearly Parquet files.
 | GeoParquet | `data/processed/crashes/<year>.parquet` |
 
 Folders are created automatically; data files are ignored by Git.
-[Field definitions and data notes](../docs/unfallatlas.md).
 
 [Notebook: load, filter, summarize, and map the data](../notebooks/unfallatlas_quickstart.ipynb).
