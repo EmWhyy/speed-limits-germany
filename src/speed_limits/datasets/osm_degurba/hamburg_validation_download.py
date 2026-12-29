@@ -146,10 +146,10 @@ def download_hamburg_official_speed_limits(
             if not resp.content:
                 break
 
-            with tempfile.NamedTemporaryFile(suffix=".geojson") as tmp_file:
-                tmp_file.write(resp.content)
-                tmp_file.flush()
-                page_gdf = gpd.read_file(tmp_file.name)
+            with tempfile.TemporaryDirectory() as tmp_dir:
+                tmp_path = Path(tmp_dir) / "page.geojson"
+                tmp_path.write_bytes(resp.content)
+                page_gdf = gpd.read_file(tmp_path)
 
             if page_gdf.empty:
                 break
