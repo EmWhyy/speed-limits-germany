@@ -4,7 +4,7 @@ import geopandas as gpd
 import pandas as pd
 from shapely.geometry import LineString
 
-from speed_limits.download_scripts.osm_download import (
+from speed_limits.datasets.osm_degurba.osm_download import (
     download_region_osm_history,
     normalize_raw_osm_gdf,
     split_bbox,
