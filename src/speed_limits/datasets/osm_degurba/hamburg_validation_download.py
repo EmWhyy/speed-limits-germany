@@ -12,11 +12,11 @@ import geopandas as gpd
 import httpx
 import pandas as pd
 
-from speed_limits.schemas import PROJECT_CRS, RAW_DATA_DIR
+from speed_limits.paths import RAW_HAMBURG_OFFICIAL_SPEED_PATH
+from speed_limits.schemas import PROJECT_CRS
 
 HAMBURG_SPEED_WFS_URL = "https://geodienste.hamburg.de/HH_WFS_Zulaessige_Hoechstgeschwindigkeiten"
 HAMBURG_SPEED_LAYER = "de.hh.up:zulaessige_hoechstgeschwindigkeiten"
-RAW_HAMBURG_OFFICIAL_SPEED_PATH = RAW_DATA_DIR / "hamburg_official_speed_limits.parquet"
 
 _SPEED_RE = re.compile(r"^\s*(\d+)\s*(?:km/h)?\s*$", re.IGNORECASE)
 _NO_SPECIAL_RULE = "keine sonderregelung"

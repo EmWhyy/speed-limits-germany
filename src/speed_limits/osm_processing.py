@@ -10,11 +10,13 @@ from pathlib import Path
 import geopandas as gpd
 import pandas as pd
 
-from speed_limits.datasets.osm_degurba.degurba_download import RAW_DEGURBA_GERMANY_PATH
-from speed_limits.datasets.osm_degurba.osm_download import RAW_OSM_HAMBURG_PATH
+from speed_limits.paths import (
+    RAW_DEGURBA_GERMANY_PATH,
+    RAW_OSM_HAMBURG_PATH,
+    SEGMENTS_PATH,
+)
 from speed_limits.schemas import (
     PROJECT_CRS,
-    SEGMENTS_PATH,
     SEGMENTS_SCHEMA,
     validate_dataframe,
 )

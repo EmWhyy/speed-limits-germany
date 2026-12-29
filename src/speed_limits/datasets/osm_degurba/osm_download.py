@@ -13,7 +13,13 @@ import geopandas as gpd
 import httpx
 import pandas as pd
 
-from speed_limits.schemas import PROJECT_CRS, RAW_DATA_DIR
+from speed_limits.paths import (
+    DATA_DIR,
+    RAW_OSM_HAMBURG_PATH,
+    RAW_OSM_SMOKE_PATH,
+    RAW_OSM_TILES_DIR,
+)
+from speed_limits.schemas import PROJECT_CRS
 
 OHSOME_V2_CONTRIBUTIONS_URL = (
     "https://api.heigit.org/ohsome-api/v2/extraction/contributions.parquet"
@@ -25,10 +31,6 @@ HAMBURG_SMOKE_BBOX: tuple[float, float, float, float] = (9.98, 53.54, 10.01, 53.
 
 DEFAULT_TIME_RANGE = "2020-01-01/2025-12-31"
 DEFAULT_OSM_FILTER = "geometry:line and highway=* and maxspeed=*"
-
-RAW_OSM_HAMBURG_PATH = RAW_DATA_DIR / "osm_history_hamburg.parquet"
-RAW_OSM_SMOKE_PATH = RAW_DATA_DIR / "osm_history_hamburg_smoke.parquet"
-RAW_OSM_TILES_DIR = RAW_DATA_DIR / "osm_tiles"
 
 _TAG_COLUMNS: tuple[tuple[str, str], ...] = (
     ("highway", "highway"),
@@ -73,7 +75,7 @@ _DEDUP_KEY_CANDIDATES: tuple[str, ...] = (
 TileFetcher = Callable[[tuple[float, float, float, float]], tuple[gpd.GeoDataFrame, dict[str, str]]]
 
 
-def load_api_key(env_path: Path = Path(".env")) -> str:
+def load_api_key(env_path: Path = DATA_DIR.parent / ".env") -> str:
     """Load OHSOME_API_KEY from environment or a local .env file."""
     env_value = os.environ.get("OHSOME_API_KEY", "").strip()
     if env_value:

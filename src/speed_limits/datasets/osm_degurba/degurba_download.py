@@ -12,7 +12,8 @@ from pathlib import Path
 import geopandas as gpd
 import httpx
 
-from speed_limits.schemas import PROJECT_CRS, RAW_DATA_DIR, DegurbaClass
+from speed_limits.paths import RAW_DEGURBA_GERMANY_PATH
+from speed_limits.schemas import PROJECT_CRS, DegurbaClass
 
 EUROSTAT_BASE_URL = "https://ec.europa.eu"
 EUROSTAT_DEGURBA_PAGE_URL = (
@@ -22,7 +23,6 @@ DEFAULT_DGURBA_ZIP_URL = (
     f"{EUROSTAT_BASE_URL}/eurostat/documents/7116161/15125332/"
     "DGURBA_RG_01M_2021_4258.zip/09a07de6-f16e-af72-1178-123259fadefd"
 )
-RAW_DEGURBA_GERMANY_PATH = RAW_DATA_DIR / "degurba_germany.parquet"
 
 DGURBA_CODE_MAP: dict[int, str] = {
     1: DegurbaClass.URBAN.value,
