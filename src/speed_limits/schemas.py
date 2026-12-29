@@ -8,15 +8,36 @@ from pathlib import Path
 
 import pandas as pd
 
+from speed_limits.paths import (
+    DATA_DIR,
+    PROCESSED_DATA_DIR,
+    RAW_DATA_DIR,
+    SEGMENTS_PATH,
+)
+
 PROJECT_CRS = "EPSG:25832"
 TARGET_YEARS: tuple[int, ...] = (2020, 2021, 2022, 2023, 2024, 2025)
 
-DATA_DIR = Path("data")
-RAW_DATA_DIR = DATA_DIR / "raw"
-PROCESSED_DATA_DIR = DATA_DIR / "processed"
-
 CRASHES_PATH = PROCESSED_DATA_DIR / "crashes.parquet"
-SEGMENTS_PATH = PROCESSED_DATA_DIR / "segments.parquet"
+
+__all__ = [
+    "CRASHES_PATH",
+    "CRASHES_SCHEMA",
+    "DATA_DIR",
+    "PROCESSED_DATA_DIR",
+    "PROJECT_CRS",
+    "RAW_DATA_DIR",
+    "SEGMENTS_PATH",
+    "SEGMENTS_SCHEMA",
+    "TARGET_YEARS",
+    "ColumnSpec",
+    "CrashSeverity",
+    "DegurbaClass",
+    "SchemaValidationError",
+    "TableSchema",
+    "empty_dataframe",
+    "validate_dataframe",
+]
 
 
 class CrashSeverity(StrEnum):
